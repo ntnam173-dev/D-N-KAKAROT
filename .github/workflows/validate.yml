@@ -19,7 +19,8 @@ jobs:
           node-version: '20'
 
       - name: Validate configuration
-        run: node -e "JSON.parse(require('fs').readFileSync('appsscript.json','utf8')); console.log('appsscript.json: OK')"
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('appsscript.json','utf8')); console.log('appsscript.json: OK')"
 
       - name: Validate Apps Script JavaScript
         run: node --check < Code.gs
