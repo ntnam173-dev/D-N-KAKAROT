@@ -3,10 +3,21 @@ const DATA_SHEET_PREFIX = 'NK_';
 const SPREADSHEET_ID = '1s0XAfwRlxNJR1JY-MjLjiBhcqBCDkZ5wQSqnorl33-k';
 
 function doGet() {
-  return HtmlService.createTemplateFromFile('Index')
-    .evaluate()
-    .setTitle(APP_NAME)
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  try {
+    return HtmlService.createHtmlOutputFromFile('Index')
+      .setTitle(APP_NAME)
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  } catch (error) {
+    const message = String(error && error.message ? error.message : error)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return HtmlService.createHtmlOutput(
+      '<h2>Không thể mở trang N Kafe</h2>' +
+      '<p>Không tìm thấy file Index.html trong Apps Script project.</p>' +
+      '<p>Chi tiết: ' + message + '</p>'
+    ).setTitle('Lỗi N Kafe');
+  }
 }
 
 function include(filename) {
