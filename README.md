@@ -18,12 +18,13 @@
 2. Mở **Extensions / Apps Script** trong spreadsheet.
 3. Tạo file `Code.gs` với nội dung file [Code.gs](./Code.gs).
 4. Tạo file `Index.html` với nội dung file [Index.html](./Index.html).
-5. Mở **Project Settings** và thêm Script Property:
+5. ID Google Sheets đã được gắn trực tiếp trong `Code.gs` tại hằng `SPREADSHEET_ID`. Không bắt buộc cấu hình Script Property.
+6. Nếu muốn dùng sheet khác, mở **Project Settings** và thêm Script Property:
    - `SPREADSHEET_ID` = ID Google Sheets ở bước 1
-6. Chọn **Deploy / New deployment / Web app**
+7. Chọn **Deploy / New deployment / Web app**
    - Execute as: Me
    - Who has access: Anyone
-7. Mở URL web app.
+8. Mở URL web app.
 
 Tài khoản demo:
 

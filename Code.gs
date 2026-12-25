@@ -1,5 +1,6 @@
 const APP_NAME = 'N Kafe';
 const DATA_SHEET_PREFIX = 'NK_';
+const SPREADSHEET_ID = '1s0XAfwRlxNJR1JY-MjLjiBhcqBCDkZ5wQSqnorl33-k';
 
 function doGet() {
   return HtmlService.createTemplateFromFile('Index')
@@ -96,7 +97,8 @@ function ensureDb() {
 
 function getSpreadsheet() {
   const properties = PropertiesService.getScriptProperties();
-  const id = properties.getProperty('SPREADSHEET_ID');
+  const configuredId = properties.getProperty('SPREADSHEET_ID');
+  const id = configuredId || SPREADSHEET_ID;
   if (!id) throw new Error('Chưa cấu hình SPREADSHEET_ID trong Script Properties.');
   return SpreadsheetApp.openById(id);
 }
