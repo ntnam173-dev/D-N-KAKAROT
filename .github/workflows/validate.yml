@@ -1,0 +1,36 @@
+name: Validate Apps Script app
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate configuration
+        run: node -e "JSON.parse(require('fs').readFileSync('appsscript.json','utf8')); console.log('appsscript.json: OK')"
+
+      - name: Validate Apps Script JavaScript
+        run: node --check < Code.gs
+
+      - name: Validate frontend JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('Index.html', 'utf8');
+          const script = html.match(/<script>([\s\S]*?)<\/script>/);
+          if (!script) throw new Error('Index.html does not contain a script');
+          new Function(script[1]);
+          console.log('Index.html JavaScript: OK');
+          NODE

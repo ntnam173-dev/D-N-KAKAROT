@@ -1,0 +1,220 @@
+<!DOCTYPE>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N Kafe</title>
+  <style>
+    :root{--primary:#8b5e3c;--primary-dark:#5d3a20;--cream:#f7f3ed;--white:#fff;--ink:#2d2926;--muted:#81786f;--line:#e8e1d8;--green:#4b9168;--red:#c85a54;--yellow:#d99b38}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink)}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .login-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#f1e8dc,#fff)}
+    .login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px;box-shadow:0 20px 60px rgba(93,58,32,.12)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;color:var(--primary-dark)}.brand-mark{width:46px;height:46px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:22px}
+    .login-card h1{margin:28px 0 6px;font-size:28px}.muted{color:var(--muted)}
+    .field{display:flex;flex-direction:column;gap:7px;margin-top:16px}.field label{font-size:13px;font-weight:700}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#b78b67;box-shadow:0 0 0 3px rgba(139,94,60,.08)}
+    .btn{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:700}.btn:hover{background:var(--primary-dark)}.btn.secondary{background:#eee6dc;color:var(--primary-dark)}.btn.danger{background:#fff0ee;color:var(--red)}.btn.small{padding:7px 9px;font-size:12px}.btn.full{width:100%;margin-top:20px}
+    .app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.sidebar{background:#30251d;color:#fff;padding:18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.sidebar .brand{color:#fff;margin:8px 8px 24px}.sidebar .brand-mark{background:#a56f48}
+    .nav{display:flex;flex-direction:column;gap:4px}.nav button{border:0;color:#dcd3c9;background:transparent;text-align:left;padding:11px 12px;border-radius:9px}.nav button:hover,.nav button.active{background:#4a392c;color:#fff}
+    .user-box{margin-top:auto;border-top:1px solid #4b3d32;padding:14px 8px 4px}.user-box strong,.user-box span{display:block}.user-box span{font-size:12px;color:#bfb4a7;margin-top:3px}
+    .main{min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.topbar h2{margin:0;font-size:20px}.top-actions{display:flex;gap:8px}
+    .content{padding:24px 28px 40px}.view.hidden{display:none}.grid-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:27px;font-weight:800;margin-top:8px}.stat-note{font-size:12px;color:var(--green);margin-top:6px}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:16px;margin-top:16px}.card h3{margin:0 0 14px;font-size:16px}
+    table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line)}td{padding:11px 10px;border-bottom:1px solid #f2eee8;font-size:14px}.table-wrap{overflow:auto}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.toolbar-actions{display:flex;gap:8px}.search{max-width:260px}
+    .badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:700;background:#edf5ef;color:var(--green)}.badge.cancelled,.badge.inactive{background:#fff0ee;color:var(--red)}.badge.pending{background:#fff5df;color:var(--yellow)}
+    .pos-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px}.pos-products{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:12px}.product-card{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;cursor:pointer;transition:.15s}.product-card:hover{border-color:#b78b67;transform:translateY(-1px)}.product-card strong{display:block;margin:8px 0 5px}.product-card span{color:var(--primary);font-weight:700}
+    .cart{height:calc(100vh - 116px);position:sticky;top:92px;display:flex;flex-direction:column}.cart-items{flex:1;overflow:auto}.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f1ece5}.qty{display:flex;align-items:center;gap:6px}.qty button{width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:#fff}.cart-total{border-top:1px solid var(--line);padding-top:12px}.total-line{display:flex;justify-content:flex-end;gap:18px;margin:7px 0}.grand{font-size:20px;font-weight:800}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(45,41,38,.42);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(520px,100%);background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.2)}.modal h3{margin:0 0 14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hidden{display:none!important}
+    .toast{position:fixed;right:20px;bottom:20px;background:#30251d;color:#fff;padding:12px 16px;border-radius:10px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    .loading{opacity:.6;pointer-events:none}.low-stock{color:var(--red)}
+    @media(max-width:1000px){.grid-stat{grid-template-columns:repeat(2,1fr)}.pos-layout{grid-template-columns:1fr}.cart{height:auto;position:static}.pos-products{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;width:220px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.topbar{padding:0 16px}.content{padding:18px 16px}.grid-stat{grid-template-columns:1fr 1fr}.pos-products{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.cart{width:100%}.topbar h2{font-size:17px}}
+  </style>
+</head>
+<body>
+  <div id="login" class="login-page">
+    <div class="login-card">
+      <div class="brand"><div class="brand-mark">NK</div><span>N Kafe</span></div>
+      <h1>Xin chào</h1><p class="muted">Đăng nhập để quản lý quán cà phê</p>
+      <form id="loginForm">
+        <div class="field"><label>Tài khoản</label><input id="username" value="admin" autocomplete="username" required></div>
+        <div class="field"><label>Mật khẩu</label><input id="password" type="password" value="admin123" autocomplete="current-password" required></div>
+        <button class="btn full" type="submit">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><div class="brand-mark">NK</div><span>N Kafe</span></div>
+      <nav class="nav">
+        <button class="active" data-view="dashboard">▦ &nbsp; Tổng quan</button>
+        <button data-view="pos">＋ &nbsp; Bán hàng</button>
+        <button data-view="products">☕ &nbsp; Sản phẩm</button>
+        <button data-view="inventory">◫ &nbsp; Kho hàng</button>
+        <button data-view="staff">♙ &nbsp; Nhân viên</button>
+        <button data-view="customers">♧ &nbsp; Khách hàng</button>
+        <button data-view="reports">↗ &nbsp; Báo cáo</button>
+      </nav>
+      <div class="user-box"><strong id="userName"></strong><span id="userRole"></span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="btn secondary small" style="display:none">☰</button>
+        <h2 id="pageTitle">Tổng quan</h2>
+        <div class="top-actions"><button id="refreshBtn" class="btn secondary small">Làm mới</button><button id="logoutBtn" class="btn secondary small">Đăng xuất</button></div>
+      </header>
+      <div class="content">
+        <section id="view-dashboard" class="view"></section>
+        <section id="view-pos" class="view hidden"></section>
+        <section id="view-products" class="view hidden"></section>
+        <section id="view-inventory" class="view hidden"></section>
+        <section id="view-staff" class="view hidden"></section>
+        <section id="view-customers" class="view hidden"></section>
+        <section id="view-reports" class="view hidden"></section>
+      </div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let token = sessionStorage.getItem('nk_token') || '';
+    let currentUser = null;
+    let cart = [];
+    let state = {products:[],customers:[],orders:[],staff:[],logs:[]};
+
+    const money = n => new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'}).format(Number(n)||0);
+    const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function call(action,payload={}){payload.token=token;return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(r=>r&&r.ok?resolve(r):reject(new Error(r&&r.message?r.message:'Lỗi máy chủ'))).withFailureHandler(e=>reject(new Error(e.message||'Không thể kết nối'))).api(action,payload))}
+    function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.add('hidden'),2600)}
+    function badge(v){const cls=String(v||'').toLower();return `<span class="badge ${cls}">${escapeHtml(v||'')}</span>`}
+
+    document.getElementById('loginForm').addEventListener('submit',async e=>{
+      e.preventDefault();const btn=e.submitter;btn.disabled=true;
+      try{
+        token='';const r=await call('login',{username:document.getElementById('username').value.trim(),password:document.getElementById('password').value});
+        token=r.token;sessionStorage.setItem('nk_token',token);currentUser=r.user;showApp();
+      }catch(err){toast(err.message)}finally{btn.disabled=false}
+    });
+
+    document.getElementById('logoutBtn').onclick=async()=>{try{await call('logout')}catch(e){}sessionStorage.removeItem('nk_token');location.reload()};
+    document.getElementById('refreshBtn').onclick=()=>loadCurrentView();
+    document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+    document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+
+    async function boot(){
+      if(!token)return;
+      try{const r=await call('session');currentUser=r.user;showApp()}catch(e){sessionStorage.removeItem('nk_token');token=''}
+    }
+    function showApp(){
+      document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+      document.getElementById('userName').textContent=currentUser.name;document.getElementById('userRole').textContent=currentUser.role;
+      if(innerWidth<=720)document.getElementById('menuBtn').style.display='block';
+      switchView('dashboard');
+    }
+    let activeView='dashboard';
+    function switchView(name){
+      activeView=name;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+      document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));document.getElementById('view-'+name).classList.remove('hidden');
+      const titles={dashboard:'Tổng quan',pos:'Bán hàng',products:'Sản phẩm',inventory:'Kho hàng',staff:'Nhân viên',customers:'Khách hàng',reports:'Báo cáo'};
+      document.getElementById('pageTitle').textContent=titles[name];document.getElementById('sidebar').classList.remove('open');loadCurrentView();
+    }
+    function loadCurrentView(){({dashboard:loadDashboard,pos:loadPos,products:loadProducts,inventory:loadInventory,staff:loadStaff,customers:loadCustomers,reports:loadReports}[activeView]||loadDashboard)()}
+
+    async function loadDashboard(){
+      try{const r=await call('dashboard');const d=r.data;const el=document.getElementById('view-dashboard');
+        el.innerHTML=`<div class="grid-stat">
+          <div class="card"><div class="stat-label">Doanh thu hôm nay</div><div class="stat-value">${money(d.todayRevenue)}</div><div class="stat-note">${d.todayOrders} đơn hàng</div></div>
+          <div class="card"><div class="stat-label">Doanh thu tháng</div><div class="stat-value">${money(d.monthRevenue)}</div></div>
+          <div class="card"><div class="stat-label">Đơn hôm nay</div><div class="stat-value">${d.todayOrders}</div></div>
+          <div class="card"><div class="stat-label">Khách hàng</div><div class="stat-value">${d.customerCount}</div></div>
+        </div><div class="dashboard-grid">
+          <div class="card"><h3>Đơn hàng gần đây</h3><div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th></tr></thead><tbody>${d.recentOrders.map(o=>`<tr><td>${escapeHtml(o.number)}</td><td>${escapeHtml(o.customerName)}</td><td>${money(o.total)}</td><td>${escapeHtml(o.payment)}</td><td>${badge(o.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Chưa có đơn hàng</td></tr>'}</tbody></table></div></div>
+          <div class="card"><h3>Cảnh báo tồn kho</h3><div class="table-wrap"><table><thead><tr><th>Sản phẩm</th><th>Tồn</th></tr></thead><tbody>${d.lowStock.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td class="low-stock">${escapeHtml(p.stock)} ${escapeHtml(p.unit)}</td></tr>`).join('')||'<tr><td colspan="2" class="muted">Kho ổn định</td></tr>'}</tbody></table></div></div>
+        </div>`}catch(e){toast(e.message)}
+    }
+
+    async function loadPos(){
+      try{let r=await call('products');state.products=r.data;r=await call('customers');state.customers=r.data;renderPos()}catch(e){toast(e.message)}
+    }
+    function renderPos(){
+      const el=document.getElementById('view-pos');
+      el.innerHTML=`<div class="pos-layout"><div><div class="toolbar"><input id="posSearch" class="search" placeholder="Tìm món..."><select id="categoryFilter" style="max-width:180px"></select></div><div id="posProducts" class="pos-products"></div></div>
+        <div class="card cart"><h3>Đơn hàng</h3><select id="customerSelect">${state.customers.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('')}</select><div id="cartItems" class="cart-items"></div><div class="cart-total"><div id="cartLines"></div><button id="checkoutBtn" class="btn full">Thanh toán</button></div></div></div>`;
+      const categories=[...new Set(state.products.map(p=>p.category))];document.getElementById('categoryFilter').innerHTML='<option value="">Tất cả loại</option>'+categories.map(c=>`<option>${escapeHtml(c)}</option>`).join('');
+      document.getElementById('posSearch').oninput=renderPosProducts;document.getElementById('categoryFilter').onchange=renderPosProducts;
+      renderPosProducts();renderCart();
+      document.getElementById('checkoutBtn').onclick=checkout;
+    }
+    function renderPosProducts(){
+      const q=(document.getElementById('posSearch')?.value||'').toLowerCase();const cat=document.getElementById('categoryFilter')?.value||'';
+      const list=state.products.filter(p=>p.status==='Active'&&(!cat||p.category===cat)&&p.name.toLowerCase().includes(q));
+      document.getElementById('posProducts').innerHTML=list.map(p=>`<div class="product-card" data-id="${escapeHtml(p.id)}"><small>${escapeHtml(p.category)}</small><strong>${escapeHtml(p.name)}</strong><span>${money(p.price)}</span></div>`).join('');
+      document.querySelectorAll('.product-card').forEach(card=>card.onclick=()=>addToCart(card.dataset.id));
+    }
+    function addToCart(id){const p=state.products.find(x=>x.id===id);if(!p)return;if(Number(p.stock)<=0)return toast('Sản phẩm đã hết hàng');const item=cart.find(x=>x.id===id);if(item)item.quantity++;else cart.push({id:p.id,name:p.name,price:Number(p.price),quantity:1});renderCart()}
+    function renderCart(){
+      document.getElementById('cartItems').innerHTML=cart.map(i=>`<div class="cart-row"><strong>${escapeHtml(i.name)}</strong><div class="qty"><button data-op="-1" data-id="${escapeHtml(i.id)}">−</button><span>${i.quantity}</span><button data-op="1" data-id="${escapeHtml(i.id)}">＋</button></div><span>${money(i.price*i.quantity)}</span></div>`).join('')||'<p class="muted">Chưa có món nào</p>';
+      document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const i=cart.find(x=>x.id===b.dataset.id);i.quantity+=Number(b.dataset.op);if(i.quantity<=0)cart=cart.filter(x=>x.id!==i.id);renderCart()});
+      const subtotal=cart.reduce((n,i)=>n+i.price*i.quantity,0);const tax=Math.round(subtotal*.08);
+      document.getElementById('cartLines').innerHTML=`<div class="total-line"><span>Tạm tính</span><b>${money(subtotal)}</b></div><div class="total-line"><span>Thuế 8%</span><b>${money(tax)}</b></div><div class="total-line grand"><span>Tổng</span><b>${money(subtotal+tax)}</b></div>`;
+    }
+    async function checkout(){
+      if(!cart.length)return toast('Giỏ hàng đang trống');
+      const customer=document.getElementById('customerSelect');
+      const customerId=customer.value;const customerName=customer.options[customer.selectedIndex]?.text||'Khách lẻ';
+      try{await call('orders',{action:'create',order:{items:cart,customerId,customerName,staff:currentUser.name,payment:'Tiền mặt'}});cart=[];toast('Thanh toán thành công');renderCart();loadPos()}catch(e){toast(e.message)}
+    }
+
+    async function loadProducts(){try{const r=await call('products');state.products=r.data;const el=document.getElementById('view-products');el.innerHTML=`<div class="toolbar"><input id="productSearch" class="search" placeholder="Tìm sản phẩm..."><div class="toolbar-actions"><button class="btn" id="addProduct">+ Thêm sản phẩm</button></div></div><div class="card table-wrap"><table><thead><tr><th>Tên</th><th>Loại</th><th>Giá bán</th><th>Giá vốn</th><th>Tồn kho</th><th>Trạng thái</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div>`;document.getElementById('addProduct').onclick=()=>productModal();document.getElementById('productSearch').oninput=renderProductRows;renderProductRows()}catch(e){toast(e.message)}}
+    function renderProductRows(){const q=document.getElementById('productSearch').value.toLowerCase();document.getElementById('productRows').innerHTML=state.products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<tr><td><strong>${escapeHtml(p.name)}</strong></td><td>${escapeHtml(p.category)}</td><td>${money(p.price)}</td><td>${money(p.cost)}</td><td>${escapeHtml(p.stock)} ${escapeHtml(p.unit)}</td><td>${badge(p.status)}</td><td><button class="btn small secondary" data-edit="${escapeHtml(p.id)}">Sửa</button> <button class="btn small danger" data-del="${escapeHtml(p.id)}">Xóa</button></td></tr>`).join('');
+      document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>productModal(state.products.find(p=>p.id===b.dataset.edit)));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>confirmAction('Xóa sản phẩm?',()=>call('products',{action:'delete',id:b.dataset.del}).then(loadProducts)));
+    }
+    function productModal(p={}){
+      openModal(`<h3>${p.id?'Sửa':'Thêm'} sản phẩm</h3><div class="form-grid"><div class="field"><label>Tên</label><input id="pName" value="${escapeHtml(p.name||'')}"></div><div class="field"><label>Loại</label><input id="pCategory" value="${escapeHtml(p.category||'Cà phê')}"></div><div class="field"><label>Giá bán</label><input id="pPrice" type="number" value="${escapeHtml(p.price||0)}"></div><div class="field"><label>Giá vốn</label><input id="pCost" type="number" value="${escapeHtml(p.cost||0)}"></div><div class="field"><label>Tồn kho</label><input id="pStock" type="number" value="${escapeHtml(p.stock||0)}"></div><div class="field"><label>Đơn vị</label><input id="pUnit" value="${escapeHtml(p.unit||'ly')}"></div></div><div class="modal-actions"><button class="btn secondary" data-close>Hủy</button><button class="btn" id="saveProduct">Lưu</button></div>`,()=>{
+        document.getElementById('saveProduct').onclick=async()=>{try{await call('products',{action:'save',product:{id:p.id,name:pName.value,category:pCategory.value,price:Number(pPrice.value),cost:Number(pCost.value),stock:Number(pStock.value),unit:pUnit.value,status:p.status||'Active'}});closeModal();loadProducts();toast('Đã lưu sản phẩm')}catch(e){toast(e.message)}}
+      });
+    }
+
+    async function loadInventory(){try{const [pr,lr]=await Promise.all([call('products'),call('inventory')]);state.products=pr.data;state.logs=lr.data;const el=document.getElementById('view-inventory');el.innerHTML=`<div class="toolbar"><input id="inventorySearch" class="search" placeholder="Tìm sản phẩm..."><button class="btn" id="adjustInventory">Điều chỉnh kho</button></div><div class="dashboard-grid"><div class="card table-wrap"><table><thead><tr><th>Sản phẩm</th><th>Tồn kho</th><th>Trạng thái</th></tr></thead><tbody id="inventoryRows"></tbody></table></div><div class="card table-wrap"><h3>Nhật ký gần đây</h3><table><thead><tr><th>Sản phẩm</th><th>Thay đổi</th><th>Lý do</th></tr></thead><tbody>${state.logs.slice(0,12).map(l=>`<tr><td>${escapeHtml(l.productName)}</td><td>${l.change>0?'+':''}${escapeHtml(l.change)}</td><td>${escapeHtml(l.reason)}</td></tr>`).join('')}</tbody></table></div></div>`;document.getElementById('adjustInventory').onclick=inventoryModal;document.getElementById('inventorySearch').oninput=renderInventoryRows;renderInventoryRows()}catch(e){toast(e.message)}}
+    function renderInventoryRows(){const q=document.getElementById('inventorySearch').value.toLowerCase();document.getElementById('inventoryRows').innerHTML=state.products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<tr><td>${escapeHtml(p.name)}</td><td class="${Number(p.stock)<=10?'low-stock':''}">${escapeHtml(p.stock)} ${escapeHtml(p.unit)}</td><td>${Number(p.stock)<=10?'<span class="badge cancelled">Sắp hết</span>':'<span class="badge">Ổn định</span>'}</td></tr>`).join('')}
+    function inventoryModal(){
+      openModal(`<h3>Điều chỉnh kho</h3><div class="form-grid"><div class="field wide"><label>Sản phẩm</label><select id="iProduct">${state.products.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (hiện có ${escapeHtml(p.stock)})</option>`).join('')}</select></div><div class="field"><label>Số lượng (+/-)</label><input id="iChange" type="number" value="10"></div><div class="field"><label>Lý do</label><input id="iReason" value="Nhập hàng"></div></div><div class="modal-actions"><button class="btn secondary" data-close>Hủy</button><button class="btn" id="saveInventory">Cập nhật</button></div>`,()=>{
+        document.getElementById('saveInventory').onclick=async()=>{try{await call('inventory',{action:'adjust',productId:iProduct.value,change:Number(iChange.value),reason:iReason.value,staff:currentUser.name});closeModal();loadInventory();toast('Đã điều chỉnh kho')}catch(e){toast(e.message)}}
+      });
+    }
+
+    async function loadStaff(){try{const r=await call('staff');state.staff=r.data;const el=document.getElementById('view-staff');el.innerHTML=`<div class="toolbar"><input id="staffSearch" class="search" placeholder="Tìm nhân viên..."><button class="btn" id="addStaff">+ Thêm nhân viên</button></div><div class="card table-wrap"><table><thead><tr><th>Họ tên</th><th>Tài khoản</th><th>Vai trò</th><th>Điện thoại</th><th>Trạng thái</th><th></th></tr></thead><tbody id="staffRows"></tbody></table></div>`;document.getElementById('addStaff').onclick=()=>staffModal();document.getElementById('staffSearch').oninput=renderStaffRows;renderStaffRows()}catch(e){toast(e.message)}}
+    function renderStaffRows(){const q=document.getElementById('staffSearch').value.toLowerCase();document.getElementById('staffRows').innerHTML=state.staff.filter(s=>s.name.toLowerCase().includes(q)||s.username.toLowerCase().includes(q)).map(s=>`<tr><td><strong>${escapeHtml(s.name)}</strong></td><td>${escapeHtml(s.username)}</td><td>${escapeHtml(s.role)}</td><td>${escapeHtml(s.phone)}</td><td>${badge(s.status)}</td><td><button class="btn small secondary" data-edit="${escapeHtml(s.id)}">Sửa</button></td></tr>`).join('');document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>staffModal(state.staff.find(s=>s.id===b.dataset.edit)))}
+    function staffModal(s={}){
+      openModal(`<h3>${s.id?'Sửa':'Thêm'} nhân viên</h3><div class="form-grid"><div class="field"><label>Họ tên</label><input id="sName" value="${escapeHtml(s.name||'')}"></div><div class="field"><label>Tài khoản</label><input id="sUsername" value="${escapeHtml(s.username||'')}"></div><div class="field"><label>Mật khẩu ${s.id?'(để trống nếu không đổi)':''}</label><input id="sPassword" type="password"></div><div class="field"><label>Vai trò</label><select id="sRole"><option ${s.role==='Admin'?'selected':''}>Admin</option><option ${s.role==='Manager'?'selected':''}>Manager</option><option ${s.role==='Staff'||!s.role?'selected':''}>Staff</option></select></div><div class="field wide"><label>Điện thoại</label><input id="sPhone" value="${escapeHtml(s.phone||'')}"></div></div><div class="modal-actions"><button class="btn secondary" data-close>Hủy</button><button class="btn" id="saveStaff">Lưu</button></div>`,()=>{
+        document.getElementById('saveStaff').onclick=async()=>{try{await call('staff',{action:'save',staff:{id:s.id,name:sName.value,username:sUsername.value,password:sPassword.value,role:sRole.value,phone:sPhone.value,status:s.status||'Active'}});closeModal();loadStaff();toast('Đã lưu nhân viên')}catch(e){toast(e.message)}}
+      });
+    }
+
+    async function loadCustomers(){try{const r=await call('customers');state.customers=r.data;const el=document.getElementById('view-customers');el.innerHTML=`<div class="toolbar"><input id="customerSearch" class="search" placeholder="Tìm khách hàng..."><button class="btn" id="addCustomer">+ Thêm khách hàng</button></div><div class="card table-wrap"><table><thead><tr><th>Tên</th><th>Điện thoại</th><th>Email</th><th>Điểm</th><th>Tổng chi tiêu</th><th></th></tr></thead><tbody id="customerRows"></tbody></table></div>`;document.getElementById('addCustomer').onclick=()=>customerModal();document.getElementById('customerSearch').oninput=renderCustomerRows;renderCustomerRows()}catch(e){toast(e.message)}}
+    function renderCustomerRows(){const q=document.getElementById('customerSearch').value.toLowerCase();document.getElementById('customerRows').innerHTML=state.customers.filter(c=>(c.name+c.phone+c.email).toLowerCase().includes(q)).map(c=>`<tr><td><strong>${escapeHtml(c.name)}</strong></td><td>${escapeHtml(c.phone)}</td><td>${escapeHtml(c.email)}</td><td>${escapeHtml(c.points)}</td><td>${money(c.totalSpent)}</td><td><button class="btn small secondary" data-edit="${escapeHtml(c.id)}">Sửa</button></td></tr>`).join('');document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>customerModal(state.customers.find(c=>c.id===b.dataset.edit)))}
+    function customerModal(c={}){
+      openModal(`<h3>${c.id?'Sửa':'Thêm'} khách hàng</h3><div class="form-grid"><div class="field"><label>Tên</label><input id="cName" value="${escapeHtml(c.name||'')}"></div><div class="field"><label>Điện thoại</label><input id="cPhone" value="${escapeHtml(c.phone||'')}"></div><div class="field wide"><label>Email</label><input id="cEmail" value="${escapeHtml(c.email||'')}"></div></div><div class="modal-actions"><button class="btn secondary" data-close>Hủy</button><button class="btn" id="saveCustomer">Lưu</button></div>`,()=>{
+        document.getElementById('saveCustomer').onclick=async()=>{try{await call('customers',{action:'save',customer:{id:c.id,name:cName.value,phone:cPhone.value,email:cEmail.value}});closeModal();loadCustomers();toast('Đã lưu khách hàng')}catch(e){toast(e.message)}}
+      });
+    }
+
+    async function loadReports(){
+      const el=document.getElementById('view-reports');const today=new Date().toISOString().slice(0,10);const first=today.slice(0,7)+'-01';
+      el.innerHTML=`<div class="toolbar"><div style="display:flex;gap:8px"><input id="reportFrom" type="date" value="${first}" style="width:150px"><input id="reportTo" type="date" value="${today}" style="width:150px"></div><button class="btn" id="runReport">Xem báo cáo</button></div><div id="reportContent"></div>`;document.getElementById('runReport').onclick=renderReport;renderReport();
+    }
+    async function renderReport(){try{const r=await call('reports',{from:document.getElementById('reportFrom').value,to:document.getElementById('reportTo').value});const d=r.data;document.getElementById('reportContent').innerHTML=`<div class="grid-stat"><div class="card"><div class="stat-label">Doanh thu</div><div class="stat-value">${money(d.revenue)}</div></div><div class="card"><div class="stat-label">Số đơn</div><div class="stat-value">${d.orders}</div></div><div class="card"><div class="stat-label">Giá trị trung bình</div><div class="stat-value">${money(d.avg)}</div></div><div class="card"><div class="stat-label">Lợi nhuận ước tính</div><div class="stat-value">${money(d.profit)}</div></div></div><div class="card" style="margin-top:16px"><h3>Doanh thu theo ngày</h3><div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Doanh thu</th></tr></thead><tbody>${d.daily.map(x=>`<tr><td>${escapeHtml(x.day)}</td><td>${money(x.value)}</td></tr>`).join('')||'<tr><td colspan="2" class="muted">Không có dữ liệu</td></tr>'}</tbody></table></div></div>`}catch(e){toast(e.message)}}
+
+    function openModal(html,onReady){const root=document.getElementById('modalRoot');root.innerHTML=`<div class="modal-backdrop"><div class="modal">${html}</div></div>`;root.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);onReady&&onReady()}
+    function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+    function confirmAction(message,action){openModal(`<h3>Xác nhận</h3><p>${escapeHtml(message)}</p><div class="modal-actions"><button class="btn secondary" data-close>Hủy</button><button class="btn danger" id="confirmYes">Xác nhận</button></div>`,()=>document.getElementById('confirmYes').onclick=async()=>{try{await action();closeModal();toast('Thao tác thành công')}catch(e){toast(e.message)}})}
+
+    boot();
+  </script>
+</body>
+</html>
